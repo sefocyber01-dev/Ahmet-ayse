@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Aşk Sayacı</title>
+<style>
+  body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: linear-gradient(135deg, #ffe600, #ff3f00);
+    font-family: Arial, sans-serif;
+    color: black;
+    text-align:center;
+  }
+
+  .names {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 32px;
+    font-weight:bold;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .heart {
+    font-size: 50px;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  #counter {
+    font-size: 24px;
+    margin-top: 15px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+  <div class="names">
+    <div>AYŞE</div>
+    <div class="heart">💖</div>
+    <div>AHMET</div>
+  </div>
+  <div id="counter">Yükleniyor...</div>
+
+<script>
+  // Başlangıç tarihi: 8 yıl 9 ay 28 gün önce gece yarısı
+  const now = new Date();
+  const baslangic = new Date(now.getFullYear() - 8, now.getMonth() - 9, now.getDate() - 29, 0, 0, 0);
+
+  function guncelle() {
+    const simdi = new Date();
+    
+    let yil = simdi.getFullYear() - baslangic.getFullYear();
+    let ay = simdi.getMonth() - baslangic.getMonth();
+    let gun = simdi.getDate() - baslangic.getDate();
+    let saat = simdi.getHours() - baslangic.getHours();
+    let dakika = simdi.getMinutes() - baslangic.getMinutes();
+
+    if(dakika < 0){ dakika += 60; saat--; }
+    if(saat < 0){ saat += 24; gun--; }
+    if(gun < 0){
+      const oncekiAy = new Date(simdi.getFullYear(), simdi.getMonth(), 0).getDate();
+      gun += oncekiAy;
+      ay--;
+    }
+    if(ay < 0){ ay += 12; yil--; }
+
+    document.getElementById('counter').textContent =
+      `${yil} yıl ${ay} ay ${gun} gün ${saat} saat ${dakika} dakika`;
+  }
+
+  guncelle();
+  setInterval(guncelle, 60000); // her dakika güncelle
+</script>
+</body>
+</html>
